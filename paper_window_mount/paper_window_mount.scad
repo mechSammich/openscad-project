@@ -24,7 +24,8 @@ btn_top_z    = -5;    // button PCB top relative to front face
 
 /* [Mount hardware] */
 boss_d       = 6;     // standoff outer diameter
-boss_hole_d  = 2.5;   // pilot for M2.5 self-tapping screw
+boss_hole_sm_d  = 1.5;   // pilot for M2 self-tapping screw
+boss_hole_lg_d  = 3.25;  // pilot for M4 self-tapping screw
 boss_h       = 5;     // floor to Pi underside
 
 /* [Shell and bezel] */
@@ -86,8 +87,8 @@ module boss(p, top) {
     translate([p[0], p[1], floor_top_z]) cylinder(d = boss_d, h = top - floor_top_z);
 }
 
-module pilot(p, top) {
-    translate([p[0], p[1], floor_top_z + 0.5]) cylinder(d = boss_hole_d, h = top - floor_top_z + 0.5);
+module pilot(p, top, d) {
+    translate([p[0], p[1], floor_top_z + 0.5]) cylinder(d = d, h = top - floor_top_z + 0.5);
 }
 
 module tray() {
@@ -100,8 +101,8 @@ module tray() {
             for (p = pi_holes)  boss(p, pi_bot_z);
             for (p = btn_holes) boss(p, btn_bot_z);
         }
-        for (p = pi_holes)  pilot(p, pi_bot_z);
-        for (p = btn_holes) pilot(p, btn_bot_z);
+        for (p = pi_holes)  pilot(p, pi_bot_z, boss_hole_sm_d);
+        for (p = btn_holes) pilot(p, btn_bot_z, boss_hole_lg_d);
 
         // wiring bundle hole through floor
         translate([wire_x, wire_y, floor_bot_z - 1])

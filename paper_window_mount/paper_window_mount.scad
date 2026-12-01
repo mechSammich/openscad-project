@@ -20,12 +20,12 @@ btn_hole_h   = 25;    // hole spacing (Y)
 btn_pcb_t    = 1.6;   // PCB thickness
 btn_margin   = 3.5;   // outline beyond hole centres
 btn_gap      = 4;     // gap between Pi right edge and board outline
-btn_top_z    = -4;    // button PCB top relative to front face
+btn_top_z    = -5;    // button PCB top relative to front face
 
 /* [Mount hardware] */
 boss_d       = 6;     // standoff outer diameter
 boss_hole_d  = 2.5;   // pilot for M2.5 self-tapping screw
-boss_h       = 3;     // floor to Pi underside
+boss_h       = 5;     // floor to Pi underside
 
 /* [Shell and bezel] */
 wall_t       = 2;     // shell wall and floor thickness
@@ -34,10 +34,11 @@ bezel_rim    = 6;     // bezel overlap onto wall face
 clr          = 0.5;   // fit clearance around boards
 
 /* [Passthroughs] */
-sd_y         = -8;    // SD slot centre (Y), placeholder
-sd_w         = 14;    // SD slot width
-usb_x        = 20;    // USB/HDMI centre (X), placeholder
-usb_w        = 22;    // USB/HDMI opening width
+sd_y         = 0;    // SD slot centre (Y), placeholder
+sd_w         = 28;    // SD slot width
+usb_x        = 15;    // USB/HDMI centre (X), placeholder
+usb_w        = 30;    // USB/HDMI opening width
+usb_z        = 8;
 wire_d       = 14;    // wiring hole in floor
 wire_x       = -10;   // wiring hole centre (X)
 wire_y       = 0;     // wiring hole centre (Y)
@@ -108,11 +109,11 @@ module tray() {
 
         // SD card slot, -X wall
         translate([out_x0 - 1, sd_y - sd_w / 2, pi_bot_z - 2])
-            cube([wall_t + 2, sd_w, pi_top_z - pi_bot_z + 4]);
+            cube([wall_t + 2, sd_w, pi_top_z - pi_bot_z + usb_z]);
 
         // USB / HDMI openings, -Y wall
         translate([usb_x - usb_w / 2, out_y0 - 1, pi_bot_z - 2])
-            cube([usb_w, wall_t + 2, pi_top_z - pi_bot_z + 4]);
+            cube([usb_w, wall_t + 2, pi_top_z - pi_bot_z + usb_z]);
 
         // button board header and wire opening, +Y wall
         translate([btn_x - side_open_w / 2, in_y1 - 0.5, floor_top_z])

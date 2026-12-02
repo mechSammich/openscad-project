@@ -7,10 +7,12 @@ pi_len       = 65;    // board length (X)
 pi_wid       = 30;    // board width (Y)
 pi_hole_dx   = 58;    // mounting hole spacing (X)
 pi_hole_dy   = 23;    // mounting hole spacing (Y)
+pi_x_offset  = 2.5;   // fine tune x offset
+// pi_y_offset  = -1;    // fine tune y offset
 pi_pcb_t     = 1.4;   // PCB thickness
 
 /* [E-paper HAT and display] */
-hat_header_h = 8.5;   // header stack height between Pi and HAT
+hat_header_h = 7;   // header stack height between Pi and HAT
 hat_pcb_t    = 1.6;   // HAT PCB thickness
 display_t    = 1.2;   // display module thickness above HAT
 
@@ -19,20 +21,21 @@ btn_hole_w   = 17.75; // hole spacing (X)
 btn_hole_h   = 25;    // hole spacing (Y)
 btn_pcb_t    = 1.6;   // PCB thickness
 btn_margin   = 3.5;   // outline beyond hole centres
-btn_gap      = 4;     // gap between Pi right edge and board outline
-btn_top_z    = -5;    // button PCB top relative to front face
+btn_gap      = 1.5;     // gap between Pi right edge and board outline
+btn_top_z    = -4;    // button PCB top relative to front face
 
 /* [Mount hardware] */
 boss_d       = 6;     // standoff outer diameter
-boss_hole_sm_d  = 1.5;   // pilot for M2 self-tapping screw
-boss_hole_lg_d  = 3.25;  // pilot for M4 self-tapping screw
-boss_h       = 5;     // floor to Pi underside
+boss_hole_sm_d  = 1.75;   // pilot for M2 self-tapping screw
+boss_hole_lg_d  = 3.5;  // pilot for M4 self-tapping screw
+boss_h       = 6;     // floor to Pi underside
 
 /* [Shell and bezel] */
 wall_t       = 2;     // shell wall and floor thickness
 bezel_t      = 2;     // bezel plate thickness
-bezel_rim    = 6;     // bezel overlap onto wall face
-clr          = 0.5;   // fit clearance around boards
+bezel_rim    = 8;     // bezel overlap onto wall face
+clr          = 0.5
+;   // fit clearance around boards
 
 /* [Passthroughs] */
 sd_y         = 0;    // SD slot centre (Y), placeholder
@@ -63,7 +66,7 @@ btn_outline_w = btn_hole_w + 2 * btn_margin;
 btn_outline_h = btn_hole_h + 2 * btn_margin;
 btn_x         = pi_len / 2 + btn_gap + btn_outline_w / 2;
 
-in_x0 = -pi_len / 2 - clr;
+in_x0 = -pi_len / 2 - clr - pi_x_offset;
 in_x1 = btn_x + btn_outline_w / 2 + clr;
 in_y  = max(pi_wid, btn_outline_h) + 2 * clr;
 in_y0 = -in_y / 2;
